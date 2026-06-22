@@ -1,0 +1,192 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Dashboard - TaskFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper animated-fade-in-up">
+    <!-- Header Section -->
+    <div class="row align-items-center mb-4">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <h2 class="fw-bold text-white font-outfit mb-1">Your Workspace</h2>
+            <p class="text-white-50 mb-0">Organize, track, and complete your tasks</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <a href="{% url 'task_create' %}" class="btn btn-primary register-btn px-4 py-2.5">
+                <i class="bi bi-plus-lg me-2"></i> Create New Task
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics Cards Row -->
+    <div class="row g-4 mb-5">
+        <!-- Total Tasks -->
+        <div class="col-md-4">
+            <div class="glass-card stat-card p-4 border-start border-4 border-info">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-white-50 small fw-medium">Total Tasks</span>
+                        <h3 class="display-6 fw-bold text-white mb-0 mt-1 font-outfit">{{ total_count }}</h3>
+                    </div>
+                    <div class="stat-icon bg-info-subtle text-info d-flex align-items-center justify-content-center">
+                        <i class="bi bi-list-task fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Completed Tasks -->
+        <div class="col-md-4">
+            <div class="glass-card stat-card p-4 border-start border-4 border-success">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-white-50 small fw-medium">Completed</span>
+                        <h3 class="display-6 fw-bold text-white mb-0 mt-1 font-outfit">{{ completed_count }}</h3>
+                    </div>
+                    <div class="stat-icon bg-success-subtle text-success d-flex align-items-center justify-content-center">
+                        <i class="bi bi-check-circle fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Pending Tasks -->
+        <div class="col-md-4">
+            <div class="glass-card stat-card p-4 border-start border-4 border-warning">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-white-50 small fw-medium">Pending</span>
+                        <h3 class="display-6 fw-bold text-white mb-0 mt-1 font-outfit">{{ pending_count }}</h3>
+                    </div>
+                    <div class="stat-icon bg-warning-subtle text-warning d-flex align-items-center justify-content-center">
+                        <i class="bi bi-clock fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Tools -->
+    <div class="glass-card p-4 mb-4">
+        <div class="row g-3 align-items-center justify-content-between">
+            <!-- Filter Pills -->
+            <div class="col-lg-6 order-2 order-lg-1">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="?status=All{% if search_query %}&search={{ search_query }}{% endif %}" 
+                       class="btn btn-sm px-4 py-2 rounded-pill {% if status_filter == 'All' or not status_filter %}btn-primary register-btn{% else %}btn-outline-light glass-btn text-white-50{% endif %}">
+                        All Tasks
+                    </a>
+                    <a href="?status=Pending{% if search_query %}&search={{ search_query }}{% endif %}" 
+                       class="btn btn-sm px-4 py-2 rounded-pill {% if status_filter == 'Pending' %}btn-primary register-btn{% else %}btn-outline-light glass-btn text-white-50{% endif %}">
+                        Pending
+                    </a>
+                    <a href="?status=Completed{% if search_query %}&search={{ search_query }}{% endif %}" 
+                       class="btn btn-sm px-4 py-2 rounded-pill {% if status_filter == 'Completed' %}btn-primary register-btn{% else %}btn-outline-light glass-btn text-white-50{% endif %}">
+                        Completed
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="col-lg-5 order-1 order-lg-2">
+                <form method="get" class="d-flex gap-2">
+                    {% if status_filter %}
+                        <input type="hidden" name="status" value="{{ status_filter }}">
+                    {% endif %}
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-light-subtle text-white-50"><i class="bi bi-search"></i></span>
+                        <input type="text" name="search" class="form-control glass-input border-start-0" placeholder="Search tasks by title..." value="{{ search_query }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary register-btn px-3">Search</button>
+                    {% if search_query or status_filter != 'All' %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-light glass-btn text-white-50" title="Clear Search/Filter"><i class="bi bi-x-lg"></i></a>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tasks Grid List -->
+    <div class="row g-4">
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card task-card p-4 d-flex flex-column h-100 position-relative transition-all border-top border-light-subtle">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="badge {% if task.status == 'Completed' %}bg-success-subtle text-success{% else %}bg-warning-subtle text-warning{% endif %} rounded-pill px-3 py-1">
+                                <i class="bi {% if task.status == 'Completed' %}bi-check-lg{% else %}bi-clock{% endif %} me-1"></i> {{ task.status }}
+                            </span>
+                            <small class="text-white-50" style="font-size: 0.75rem;"><i class="bi bi-calendar3 me-1"></i> {{ task.created_at|date:"M d, Y" }}</small>
+                        </div>
+                        
+                        <h5 class="fw-bold text-white mb-2 font-outfit">{{ task.title }}</h5>
+                        <p class="text-white-50 flex-grow-1 small mb-4">{{ task.description|default:"No description provided." }}</p>
+                        
+                        <div class="border-top border-light-subtle pt-3 mt-auto d-flex align-items-center justify-content-between">
+                            <span class="text-white-25 small" style="font-size: 0.75rem;">
+                                <i class="bi bi-arrow-repeat me-1"></i> Updated: {{ task.updated_at|date:"M d, H:i" }}
+                            </span>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'task_edit' task.pk %}" class="btn btn-sm btn-outline-light glass-btn text-info" title="Edit Task">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-light glass-btn text-danger delete-task-btn" 
+                                        data-bs-toggle="modal" data-bs-target="#deleteModal" 
+                                        data-task-id="{{ task.pk }}" data-task-title="{{ task.title }}" title="Delete Task">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <!-- Empty State -->
+            <div class="col-12 text-center py-5">
+                <div class="glass-card p-5 max-width-empty mx-auto">
+                    <div class="icon-shape rounded-circle bg-light-subtle mx-auto mb-4 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-folder-x fs-2 text-white-50"></i>
+                    </div>
+                    <h4 class="text-white fw-bold font-outfit">No tasks found</h4>
+                    <p class="text-white-50">
+                        {% if search_query or status_filter != 'All' %}
+                            No tasks match your search query or filter options.
+                        {% else %}
+                            You haven't created any tasks yet. Create one to get started!
+                        {% endif %}
+                    </p>
+                    {% if search_query or status_filter != 'All' %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-light glass-btn text-white-50 mt-3 px-4">
+                            Clear Filters
+                        </a>
+                    {% else %}
+                        <a href="{% url 'task_create' %}" class="btn btn-primary register-btn mt-3 px-4">
+                            Create a Task
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal (Requirement) -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal">
+            <div class="modal-header border-light-subtle">
+                <h5 class="modal-title fw-bold text-white font-outfit" id="deleteModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i> Confirm Delete
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-start py-4">
+                <p class="text-white-50 mb-0">Are you sure you want to permanently delete task <strong id="modal-task-title" class="text-white"></strong>? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer border-light-subtle">
+                <button type="button" class="btn btn-outline-light glass-btn px-4" data-bs-dismiss="modal">Cancel</button>
+                <form id="delete-form" method="post" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger delete-modal-btn px-4">Delete Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

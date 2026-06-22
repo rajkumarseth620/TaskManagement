@@ -1,0 +1,79 @@
+{% extends 'tasks/base.html' %}
+{% block title %}TaskFlow - Premium Task Management{% endblock %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0 animated-fade-in-left">
+        <span class="badge glass-badge px-3 py-2 text-primary-accent mb-3 fw-semibold tracking-wider text-uppercase">
+            <i class="bi bi-rocket-takeoff-fill me-2"></i> Elevate Your Productivity
+        </span>
+        <h1 class="display-4 fw-extrabold tracking-tight font-outfit text-white mb-4 header-headline">
+            Manage Tasks with <br>
+            <span class="text-gradient">Seamless Elegance</span>
+        </h1>
+        <p class="lead text-white-50 mb-5 fs-5">
+            Experience TaskFlow, a clean, modern, and beautifully glassmorphic dashboard designed to organize your life, track progression, and boost performance.
+        </p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+            <a href="{% url 'register' %}" class="btn btn-primary register-btn btn-lg px-5 py-3 shadow-lg d-flex align-items-center justify-content-center">
+                Get Started Free <i class="bi bi-arrow-right-short ms-2 fs-4"></i>
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light glass-btn btn-lg px-5 py-3 d-flex align-items-center justify-content-center">
+                Log In
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center animated-fade-in-right">
+        <!-- Showcase Mockup using pure Glassmorphism CSS -->
+        <div class="mockup-container position-relative mx-auto">
+            <!-- Decorative blur circles in the background -->
+            <div class="blur-circle circle-1"></div>
+            <div class="blur-circle circle-2"></div>
+            
+            <div class="glass-card mockup-card p-4">
+                <div class="mockup-header d-flex align-items-center justify-content-between mb-4 border-bottom border-light-subtle pb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill">Active Workspace</span>
+                </div>
+                
+                <div class="mockup-task-item glass-item p-3 mb-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="status-indicator completed"><i class="bi bi-check-lg"></i></span>
+                        <div class="text-start">
+                            <h6 class="text-white mb-0 fw-semibold">Design Premium Landing Page</h6>
+                            <small class="text-white-50">Create glassmorphic assets and cards</small>
+                        </div>
+                    </div>
+                    <span class="badge glass-pill text-white-50">Completed</span>
+                </div>
+                
+                <div class="mockup-task-item glass-item p-3 mb-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="status-indicator pending"><i class="bi bi-clock"></i></span>
+                        <div class="text-start">
+                            <h6 class="text-white mb-0 fw-semibold">Connect MySQL Database</h6>
+                            <small class="text-white-50">Configure users and tasks relation</small>
+                        </div>
+                    </div>
+                    <span class="badge glass-pill text-primary-accent">Pending</span>
+                </div>
+                
+                <div class="mockup-task-item glass-item p-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="status-indicator pending"><i class="bi bi-clock"></i></span>
+                        <div class="text-start">
+                            <h6 class="text-white mb-0 fw-semibold">Deploy and Launch App</h6>
+                            <small class="text-white-50">Optimize assets and cache settings</small>
+                        </div>
+                    </div>
+                    <span class="badge glass-pill text-primary-accent">Pending</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
